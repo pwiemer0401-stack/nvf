@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Stadtfest – Zugangskontrolle</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    transition: background 0.3s;
+  }
+
+  body.loading { background: #f5f5f5; }
+  body.success { background: #1a9e6e; }
+  body.denied  { background: #c0392b; }
+  body.error   { background: #e67e22; }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    color: white;
+  }
+
+  body.loading .card { background: white; color: #333; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+
+  .icon { font-size: 80px; line-height: 1; margin-bottom: 16px; }
+  .status { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .standnr { font-size: 56px; font-weight: 800; margin: 16px 0 8px; letter-spacing: -2px; opacity: 0.97; }
+  .name { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .phone { font-size: 18px; opacity: 0.85; margin-bottom: 4px; }
+  .detail { font-size: 14px; opacity: 0.75; margin-top: 4px; }
+
+  .meta {
+    margin-top: 24px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .reason {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid #ddd;
+    border-top-color: #555;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .reload-btn {
+    margin-top: 24px;
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .reload-btn:active { opacity: 0.7; }
+
+  .timestamp { font-size: 12px; opacity: 0.6; margin-top: 8px; }
+</style>
+</head>
+<body class="loading">
+
+<div class="card" id="card">
+  <div class="spinner"></div>
+  <div class="status">Prüfe Zugangsberechtigung…</div>
+</div>
+
+<script>
+const DATA_URL = 'data.json';
+
+async function main() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const scanEingang = params.get('e');
+
+  if (!id) {
+    showError('Kein gültiger QR-Code.', 'Fehlender Parameter: id');
+    return;
+  }
+
+  let db;
+  try {
+    const res = await fetch(DATA_URL + '?nocache=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    db = await res.json();
+  } catch (e) {
+    showError('Datenbankfehler', 'data.json konnte nicht geladen werden. Bitte Internetverbindung prüfen.');
+    return;
+  }
+
+  const aussteller = db.aussteller || [];
+  const eingaenge  = db.eingaenge  || {};
+
+  const person = aussteller.find(a => a.id === id);
+  if (!person) {
+    showError('Unbekannter Code', 'ID ' + id + ' nicht in der Datenbank gefunden.');
+    return;
+  }
+
+  const now = new Date();
+  const curTime = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  const timeStr = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const dateStr = now.toLocaleDateString('de-DE');
+
+  // Prüfung 1: Richtiger Eingang?
+  if (scanEingang && person.eingang !== scanEingang) {
+    const eConf = eingaenge[person.eingang] || {};
+    showDenied(person, `Falscher Eingang! Dieser Code gilt für Eingang ${person.eingang}${eConf.name ? ' – ' + eConf.name : ''}, nicht für Eingang ${scanEingang}.`, timeStr, dateStr);
+    return;
+  }
+
+  // Prüfung 2: Zeitfenster des Ausstellers
+  if (curTime < person.zeitvon || curTime > person.zeitbis) {
+    showDenied(person, `Außerhalb des erlaubten Zeitfensters. Zugelassen: ${person.zeitvon}–${person.zeitbis} Uhr (aktuell ${curTime} Uhr).`, timeStr, dateStr);
+    return;
+  }
+
+  // Prüfung 3: Öffnungszeit des Eingangs
+  const eConf = eingaenge[person.eingang] || {};
+  if (eConf.von && eConf.bis && (curTime < eConf.von || curTime > eConf.bis)) {
+    showDenied(person, `Eingang ${person.eingang} ist nur von ${eConf.von}–${eConf.bis} Uhr geöffnet (aktuell ${curTime} Uhr).`, timeStr, dateStr);
+    return;
+  }
+
+  showSuccess(person, eConf, timeStr, dateStr);
+}
+
+function showSuccess(p, eConf, timeStr, dateStr) {
+  document.body.className = 'success';
+  document.getElementById('card').innerHTML = `
+    <div class="icon">✅</div>
+    <div class="status">Zugang gewährt</div>
+    <div class="standnr">Stand ${p.standnr}</div>
+    <div class="name">${p.name}</div>
+    ${p.telefon ? `<div class="phone">📞 ${p.telefon}</div>` : ''}
+    <div class="meta">
+      Eingang ${p.eingang}${eConf.name ? ' · ' + eConf.name : ''}<br>
+      Erlaubtes Zeitfenster: ${p.zeitvon}–${p.zeitbis} Uhr
+    </div>
+    <div class="timestamp">${dateStr} · ${timeStr} Uhr</div>
+  `;
+}
+
+function showDenied(p, reason, timeStr, dateStr) {
+  document.body.className = 'denied';
+  document.getElementById('card').innerHTML = `
+    <div class="icon">🚫</div>
+    <div class="status">Zugang verweigert</div>
+    <div class="standnr">Stand ${p.standnr}</div>
+    <div class="name">${p.name}</div>
+    ${p.telefon ? `<div class="phone">📞 ${p.telefon}</div>` : ''}
+    <div class="reason">${reason}</div>
+    <div class="timestamp">${dateStr} · ${timeStr} Uhr</div>
+  `;
+}
+
+function showError(title, detail) {
+  document.body.className = 'error';
+  document.getElementById('card').innerHTML = `
+    <div class="icon">⚠️</div>
+    <div class="status">${title}</div>
+    <div class="reason">${detail}</div>
+    <button class="reload-btn" onclick="location.reload()">Erneut versuchen</button>
+  `;
+}
+
+main();
+</script>
+</body>
+</html>
