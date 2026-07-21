@@ -1,7 +1,14 @@
+// ⚠️ VERSIONSNUMMER hochzählen wenn data.json auf GitHub aktualisiert wurde!
+// z.B. stadtfest-v1 → stadtfest-v2 → stadtfest-v3 ...
 const CACHE = 'stadtfest-v1';
-const FILES = ['./scan.html', './data.json'];
 
-// Installation: alle Dateien in den Cache laden
+const FILES = [
+  './index.html',
+  './scan.html',
+  './data.json',
+  './manifest.json',
+];
+
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
@@ -10,8 +17,8 @@ self.addEventListener('install', e => {
   );
 });
 
-// Aktivierung: alte Cache-Versionen löschen
 self.addEventListener('activate', e => {
+  // Löscht automatisch alle alten Cache-Versionen
   e.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
@@ -19,10 +26,8 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Fetch-Strategie:
-// data.json → Netzwerk zuerst (damit Änderungen ankommen), Fallback auf Cache
-// alles andere → Cache zuerst (schnell + offline-sicher)
 self.addEventListener('fetch', e => {
+  // data.json: Netzwerk zuerst, Fallback auf Cache
   if (e.request.url.includes('data.json')) {
     e.respondWith(
       fetch(e.request)
@@ -35,6 +40,7 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
+  // Alles andere: Cache first
   e.respondWith(
     caches.match(e.request).then(cached => cached || fetch(e.request))
   );

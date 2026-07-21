@@ -1,7 +1,7 @@
 {
   "name": "Stadtfest Zugangskontrolle",
   "short_name": "Zugang",
-  "start_url": "./scan.html",
+  "start_url": "./index.html",
   "display": "fullscreen",
   "background_color": "#1a1a1a",
   "theme_color": "#1a1a1a",

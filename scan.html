@@ -19,41 +19,33 @@
   .card { width: 100%; max-width: 420px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 36px 28px; text-align: center; color: white; }
   body.loading .card { background: white; color: #333; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
   .icon { font-size: 80px; line-height: 1; margin-bottom: 16px; }
-  .status { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .status { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
   .standnr { font-size: 56px; font-weight: 800; margin: 16px 0 8px; letter-spacing: -2px; }
   .name { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
   .phone { font-size: 18px; opacity: 0.85; margin-bottom: 4px; }
-  .meta { margin-top: 24px; padding: 12px 16px; background: rgba(0,0,0,0.15); border-radius: 12px; font-size: 13px; opacity: 0.9; line-height: 1.8; }
+  .meta { margin-top: 24px; padding: 12px 16px; background: rgba(0,0,0,0.15); border-radius: 12px; font-size: 13px; line-height: 1.8; }
   .reason { margin-top: 16px; padding: 14px 16px; background: rgba(0,0,0,0.2); border-radius: 12px; font-size: 15px; line-height: 1.5; }
   .spinner { width: 48px; height: 48px; border: 4px solid #ddd; border-top-color: #555; border-radius: 50%; margin: 0 auto 16px; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .reload-btn { margin-top: 24px; padding: 12px 24px; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 12px; color: white; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+  .back-btn {
+    margin-top: 20px; padding: 14px 24px;
+    background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 12px; color: white; font-size: 16px; font-weight: 600;
+    cursor: pointer; width: 100%; font-family: inherit;
+  }
+  .back-btn:active { opacity: 0.7; }
   .timestamp { font-size: 12px; opacity: 0.6; margin-top: 8px; }
   .eingang-pill { display: inline-block; background: rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 8px; margin: 2px; font-size: 13px; font-weight: 600; }
-  #offline-banner { position: fixed; top: 0; left: 0; right: 0; background: #f39c12; color: white; text-align: center; padding: 8px 16px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
-  #install-hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1a1a1a; color: white; border-radius: 12px; padding: 12px 18px; font-size: 13px; max-width: 340px; width: calc(100% - 32px); display: none; z-index: 999; line-height: 1.5; text-align: center; }
-  #install-hint button { margin-top: 8px; background: white; color: #1a1a1a; border: none; border-radius: 8px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; }
-  #install-hint button.dismiss { background: rgba(255,255,255,0.2); color: white; }
+  #offline-banner { position: fixed; top: 0; left: 0; right: 0; background: #f39c12; color: white; text-align: center; padding: 8px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
 </style>
 </head>
 <body class="loading">
 
-<div id="offline-banner">⚡ Offline-Modus – gecachte Daten werden verwendet</div>
+<div id="offline-banner">⚡ Offline-Modus – gecachte Daten</div>
 
 <div class="card" id="card">
   <div class="spinner"></div>
   <div class="status">Prüfe Zugangsberechtigung…</div>
-</div>
-
-<div id="install-hint">
-  📲 <strong>Tipp für Offline-Betrieb:</strong><br>
-  Diese Seite als App installieren:<br>
-  iOS: Teilen → „Zum Home-Bildschirm"<br>
-  Android: Menü → „App installieren"
-  <div>
-    <button onclick="document.getElementById('install-hint').style.display='none';localStorage.setItem('sf_hint_seen','1')">Verstanden</button>
-    <button class="dismiss" onclick="document.getElementById('install-hint').style.display='none'">Später</button>
-  </div>
 </div>
 
 <script>
@@ -61,23 +53,21 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(console.error);
 }
 
-function updateOnlineStatus() {
-  document.getElementById('offline-banner').style.display = navigator.onLine ? 'none' : 'block';
-}
-window.addEventListener('online',  updateOnlineStatus);
-window.addEventListener('offline', updateOnlineStatus);
-updateOnlineStatus();
-
-if (!localStorage.getItem('sf_hint_seen')) {
-  setTimeout(() => { document.getElementById('install-hint').style.display = 'block'; }, 3000);
-}
+function updateOnline(){ document.getElementById('offline-banner').style.display = navigator.onLine ? 'none' : 'block'; }
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+updateOnline();
 
 async function main() {
   const params      = new URLSearchParams(window.location.search);
   const id          = params.get('id');
   const scanEingang = params.get('e');
 
-  if (!id) { showError('Kein gültiger QR-Code.', 'Fehlender Parameter: id'); return; }
+  if (!id) {
+    // Wenn direkt aufgerufen (ohne Parameter) → zurück zur Startseite
+    window.location.replace('./index.html');
+    return;
+  }
 
   let db;
   try {
@@ -101,7 +91,6 @@ async function main() {
 
   if (!person) { showError('Unbekannter Code', 'ID ' + id + ' nicht in der Datenbank.'); return; }
 
-  // Mehrere Eingänge: gespeichert als Array, Fallback auf String
   const erlaubteEingaenge = Array.isArray(person.eingang)
     ? person.eingang
     : String(person.eingang).split('|').map(s => s.trim()).filter(Boolean);
@@ -111,47 +100,35 @@ async function main() {
   const timeStr = now.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
   const dateStr = now.toLocaleDateString('de-DE');
 
-  // Prüfung 1: Ist der aktuelle Eingang erlaubt?
   if (scanEingang && !erlaubteEingaenge.includes(scanEingang)) {
-    const erlaubtText = erlaubteEingaenge.map(k => {
-      const e = eingaenge[k]; return k + (e?.name ? ' (' + e.name + ')' : '');
-    }).join(', ');
-    showDenied(person, erlaubteEingaenge,
-      `Falscher Eingang! Erlaubt: ${erlaubtText} – nicht Eingang ${scanEingang}.`,
-      timeStr, dateStr, eingaenge);
+    const erlaubtText = erlaubteEingaenge.map(k => k + (eingaenge[k]?.name ? ' (' + eingaenge[k].name + ')' : '')).join(', ');
+    showDenied(person, erlaubteEingaenge, `Falscher Eingang! Erlaubt: ${erlaubtText} – nicht Eingang ${scanEingang}.`, timeStr, dateStr, eingaenge);
     return;
   }
-
-  // Prüfung 2: Zeitfenster des Ausstellers
   if (curTime < person.zeitvon || curTime > person.zeitbis) {
-    showDenied(person, erlaubteEingaenge,
-      `Außerhalb des erlaubten Zeitfensters. Zugelassen: ${person.zeitvon}–${person.zeitbis} Uhr (aktuell ${curTime} Uhr).`,
-      timeStr, dateStr, eingaenge);
+    showDenied(person, erlaubteEingaenge, `Außerhalb des Zeitfensters. Erlaubt: ${person.zeitvon}–${person.zeitbis} Uhr (jetzt ${curTime} Uhr).`, timeStr, dateStr, eingaenge);
     return;
   }
-
-  // Prüfung 3: Ist der gescannte Eingang aktuell geöffnet?
   if (scanEingang) {
     const eConf = eingaenge[scanEingang] || {};
     if (eConf.von && eConf.bis && (curTime < eConf.von || curTime > eConf.bis)) {
-      showDenied(person, erlaubteEingaenge,
-        `Eingang ${scanEingang} ist nur von ${eConf.von}–${eConf.bis} Uhr geöffnet (aktuell ${curTime} Uhr).`,
-        timeStr, dateStr, eingaenge);
+      showDenied(person, erlaubteEingaenge, `Eingang ${scanEingang} ist nur ${eConf.von}–${eConf.bis} Uhr geöffnet (jetzt ${curTime} Uhr).`, timeStr, dateStr, eingaenge);
       return;
     }
   }
 
-  showSuccess(person, erlaubteEingaenge, scanEingang, timeStr, dateStr, eingaenge);
+  showSuccess(person, erlaubteEingaenge, timeStr, dateStr, eingaenge);
 }
 
 function pillsHtml(keys, eingaenge) {
-  return keys.map(k => {
-    const name = eingaenge[k]?.name ? ` · ${eingaenge[k].name}` : '';
-    return `<span class="eingang-pill">${k}${name}</span>`;
-  }).join(' ');
+  return keys.map(k => `<span class="eingang-pill">${k}${eingaenge[k]?.name ? ' · ' + eingaenge[k].name : ''}</span>`).join(' ');
 }
 
-function showSuccess(p, erlaubteEingaenge, scanEingang, timeStr, dateStr, eingaenge) {
+function backBtn() {
+  return `<button class="back-btn" onclick="history.back()">← Nächsten Code scannen</button>`;
+}
+
+function showSuccess(p, keys, timeStr, dateStr, eingaenge) {
   document.body.className = 'success';
   document.getElementById('card').innerHTML = `
     <div class="icon">✅</div>
@@ -159,15 +136,13 @@ function showSuccess(p, erlaubteEingaenge, scanEingang, timeStr, dateStr, eingae
     <div class="standnr">Stand ${p.standnr}</div>
     <div class="name">${p.name}</div>
     ${p.telefon ? `<div class="phone">📞 ${p.telefon}</div>` : ''}
-    <div class="meta">
-      Erlaubte Eingänge:<br>${pillsHtml(erlaubteEingaenge, eingaenge)}<br>
-      Zeitfenster: ${p.zeitvon}–${p.zeitbis} Uhr
-    </div>
+    <div class="meta">Erlaubte Eingänge:<br>${pillsHtml(keys, eingaenge)}<br>Zeitfenster: ${p.zeitvon}–${p.zeitbis} Uhr</div>
     <div class="timestamp">${dateStr} · ${timeStr} Uhr</div>
+    ${backBtn()}
   `;
 }
 
-function showDenied(p, erlaubteEingaenge, reason, timeStr, dateStr, eingaenge) {
+function showDenied(p, keys, reason, timeStr, dateStr, eingaenge) {
   document.body.className = 'denied';
   document.getElementById('card').innerHTML = `
     <div class="icon">🚫</div>
@@ -176,8 +151,9 @@ function showDenied(p, erlaubteEingaenge, reason, timeStr, dateStr, eingaenge) {
     <div class="name">${p.name}</div>
     ${p.telefon ? `<div class="phone">📞 ${p.telefon}</div>` : ''}
     <div class="reason">${reason}</div>
-    <div class="meta">Erlaubte Eingänge:<br>${pillsHtml(erlaubteEingaenge, eingaenge)}</div>
+    <div class="meta">Erlaubte Eingänge:<br>${pillsHtml(keys, eingaenge)}</div>
     <div class="timestamp">${dateStr} · ${timeStr} Uhr</div>
+    ${backBtn()}
   `;
 }
 
@@ -187,7 +163,7 @@ function showError(title, detail) {
     <div class="icon">⚠️</div>
     <div class="status">${title}</div>
     <div class="reason">${detail}</div>
-    <button class="reload-btn" onclick="location.reload()">Erneut versuchen</button>
+    <button class="back-btn" onclick="history.back()">← Zurück</button>
   `;
 }
 

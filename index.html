@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zugang">
+<link rel="manifest" href="manifest.json">
+<title>Stadtfest – Scanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1a1a1a; color: white; overflow: hidden;
+  }
+
+  #app {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100vh; padding: 24px; text-align: center; gap: 20px;
+  }
+
+  /* Kamera-Ansicht */
+  #camera-view {
+    position: relative; width: 100%; max-width: 360px;
+  }
+  #video {
+    width: 100%; border-radius: 16px; display: block;
+    background: #000;
+  }
+  #canvas { display: none; }
+
+  /* Scan-Rahmen Overlay */
+  .scan-frame {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; height: 200px;
+    pointer-events: none;
+  }
+  .scan-frame::before, .scan-frame::after,
+  .scan-frame span::before, .scan-frame span::after {
+    content: ''; position: absolute;
+    width: 28px; height: 28px;
+    border-color: white; border-style: solid;
+  }
+  .scan-frame::before    { top: 0;    left: 0;  border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+  .scan-frame::after     { top: 0;    right: 0; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+  .scan-frame span::before { bottom: 0; left: 0;  border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+  .scan-frame span::after  { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+  /* Scan-Linie Animation */
+  .scan-line {
+    position: absolute; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, transparent, #4ade80, transparent);
+    animation: scanline 2s ease-in-out infinite;
+    top: 10%;
+  }
+  @keyframes scanline {
+    0%   { top: 10%; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 90%; opacity: 0; }
+  }
+
+  h1 { font-size: 20px; font-weight: 600; }
+  .subtitle { font-size: 14px; color: #888; }
+
+  .btn {
+    padding: 14px 28px; border-radius: 12px; border: none;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    font-family: inherit; width: 100%; max-width: 360px;
+  }
+  .btn-start { background: white; color: #1a1a1a; }
+  .btn-start:active { opacity: 0.8; }
+
+  .eingang-selector {
+    width: 100%; max-width: 360px;
+  }
+  .eingang-selector label { font-size: 13px; color: #888; display: block; margin-bottom: 6px; text-align: left; }
+  .eingang-selector select {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #333;
+    background: #2a2a2a; color: white; font-size: 16px; font-family: inherit;
+    appearance: none; -webkit-appearance: none;
+  }
+
+  #status-msg {
+    font-size: 13px; color: #666; min-height: 20px;
+  }
+
+  #offline-banner {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: #f39c12; color: white;
+    text-align: center; padding: 8px; font-size: 13px; font-weight: 600;
+    display: none; z-index: 999;
+  }
+
+  /* Beep-Flash Overlay */
+  #flash {
+    position: fixed; inset: 0; background: white;
+    opacity: 0; pointer-events: none; transition: opacity 0.1s;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<div id="offline-banner">⚡ Offline-Modus – gecachte Daten</div>
+<div id="flash"></div>
+
+<div id="app">
+  <div>
+    <h1>🎪 Stadtfest</h1>
+    <div class="subtitle">Zugangskontrolle</div>
+  </div>
+
+  <div class="eingang-selector">
+    <label>Aktueller Eingang</label>
+    <select id="eingang-select">
+      <option value="">Wird geladen…</option>
+    </select>
+  </div>
+
+  <div id="camera-view" style="display:none">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+    <div class="scan-frame"><span></span>
+      <div class="scan-line"></div>
+    </div>
+  </div>
+
+  <button class="btn btn-start" id="scan-btn" onclick="startCamera()">
+    📷 Kamera starten
+  </button>
+
+  <div id="status-msg">Eingang auswählen und Kamera starten</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
+
+// Offline banner
+function updateOnline(){ document.getElementById('offline-banner').style.display = navigator.onLine ? 'none' : 'block'; }
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+updateOnline();
+
+// Load eingaenge into selector
+async function loadEingaenge() {
+  try {
+    const res = await fetch('data.json?nocache=' + Date.now()).catch(() => fetch('data.json'));
+    const db = await res.json();
+    const sel = document.getElementById('eingang-select');
+    sel.innerHTML = '';
+    const saved = localStorage.getItem('sf_last_eingang');
+    Object.entries(db.eingaenge || {}).forEach(([key, e]) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = `Eingang ${key}${e.name ? ' – ' + e.name : ''}`;
+      if (key === saved) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    if (!sel.value && sel.options.length) sel.options[0].selected = true;
+  } catch(e) {
+    document.getElementById('status-msg').textContent = 'Daten konnten nicht geladen werden.';
+  }
+}
+
+document.getElementById('eingang-select').addEventListener('change', function(){
+  localStorage.setItem('sf_last_eingang', this.value);
+});
+
+let stream = null;
+let scanning = false;
+let lastScan = '';
+let lastScanTime = 0;
+
+async function startCamera() {
+  const eingang = document.getElementById('eingang-select').value;
+  if (!eingang) { alert('Bitte zuerst einen Eingang auswählen.'); return; }
+  localStorage.setItem('sf_last_eingang', eingang);
+
+  document.getElementById('status-msg').textContent = 'Kamera wird gestartet…';
+  document.getElementById('scan-btn').textContent = '⏹ Kamera stoppen';
+  document.getElementById('scan-btn').onclick = stopCamera;
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    const video = document.getElementById('video');
+    video.srcObject = stream;
+    document.getElementById('camera-view').style.display = 'block';
+    scanning = true;
+    document.getElementById('status-msg').textContent = 'QR-Code in den Rahmen halten…';
+    requestAnimationFrame(tick);
+  } catch(e) {
+    document.getElementById('status-msg').textContent = '❌ Kamera-Zugriff verweigert. Bitte in den Browser-Einstellungen erlauben.';
+    document.getElementById('scan-btn').textContent = '📷 Kamera starten';
+    document.getElementById('scan-btn').onclick = startCamera;
+  }
+}
+
+function stopCamera() {
+  scanning = false;
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('camera-view').style.display = 'none';
+  document.getElementById('scan-btn').textContent = '📷 Kamera starten';
+  document.getElementById('scan-btn').onclick = startCamera;
+  document.getElementById('status-msg').textContent = 'Eingang auswählen und Kamera starten';
+}
+
+function tick() {
+  if (!scanning) return;
+  const video = document.getElementById('video');
+  if (video.readyState !== video.HAVE_ENOUGH_DATA) { requestAnimationFrame(tick); return; }
+
+  const canvas = document.getElementById('canvas');
+  canvas.width  = video.videoWidth;
+  canvas.height = video.videoHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
+
+  if (code) {
+    const now = Date.now();
+    // Debounce: gleicher Code nicht öfter als alle 3s
+    if (code.data !== lastScan || now - lastScanTime > 3000) {
+      lastScan = code.data;
+      lastScanTime = now;
+      onScan(code.data);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function flash() {
+  const el = document.getElementById('flash');
+  el.style.opacity = '0.6';
+  setTimeout(() => el.style.opacity = '0', 120);
+}
+
+function onScan(data) {
+  flash();
+  const eingang = document.getElementById('eingang-select').value;
+
+  // URL-Format: https://...../scan.html?id=SF-0001
+  let id = null;
+  try {
+    const url = new URL(data);
+    id = url.searchParams.get('id');
+  } catch {
+    // Kein URL – altes Rohformat ignorieren
+  }
+
+  if (!id) {
+    document.getElementById('status-msg').textContent = '⚠️ Kein gültiger Stadtfest-QR-Code';
+    return;
+  }
+
+  // Weiterleiten zur scan.html mit ID + Eingang
+  window.location.href = `scan.html?id=${encodeURIComponent(id)}&e=${encodeURIComponent(eingang)}`;
+}
+
+loadEingaenge();
+</script>
+</body>
+</html>

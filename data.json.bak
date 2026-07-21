@@ -1,0 +1,15 @@
+{
+  "aussteller": [
+    { "id": "SF-0001", "standnr": "A01", "name": "Max Mustermann",  "telefon": "0176 1234567", "eingang": ["A"],      "zeitvon": "08:00", "zeitbis": "20:00" },
+    { "id": "SF-0002", "standnr": "A02", "name": "Sabine Koch",      "telefon": "0151 9876543", "eingang": ["A","B"],  "zeitvon": "10:00", "zeitbis": "18:00" },
+    { "id": "SF-0003", "standnr": "B01", "name": "Thomas Braun",     "telefon": "0162 4455667", "eingang": ["B"],      "zeitvon": "07:00", "zeitbis": "22:00" },
+    { "id": "SF-0004", "standnr": "B02", "name": "Anna Schneider",   "telefon": "",             "eingang": ["A","B","C"], "zeitvon": "09:00", "zeitbis": "19:00" },
+    { "id": "SF-0005", "standnr": "C01", "name": "Klaus Weber",      "telefon": "0170 8877665", "eingang": ["C"],      "zeitvon": "06:00", "zeitbis": "16:00" },
+    { "id": "SF-0006", "standnr": "C02", "name": "Lisa Hoffmann",    "telefon": "0179 3344556", "eingang": ["B","C"],  "zeitvon": "08:00", "zeitbis": "21:00" }
+  ],
+  "eingaenge": {
+    "A": { "name": "Hauptstraße", "von": "06:00", "bis": "22:00" },
+    "B": { "name": "Marktgasse",  "von": "07:00", "bis": "20:00" },
+    "C": { "name": "Kirchplatz",  "von": "08:00", "bis": "18:00" }
+  }
+}
