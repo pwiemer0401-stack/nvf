@@ -2,62 +2,1194 @@
   "aussteller": [
     {
       "id": "SF-0001",
-      "standnr": "A01",
-      "name": "Max Mustermann",
-      "telefon": "0176 1234567",
-      "eingang": "A",
-      "zeitvon": "08:00",
-      "zeitbis": "20:00"
+      "standnr": "1",
+      "name": "Heiko",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
     },
     {
       "id": "SF-0002",
-      "standnr": "A02",
-      "name": "Sabine Koch",
-      "telefon": "0151 9876543",
-      "eingang": "A",
+      "standnr": "2",
+      "name": "Caesars Animal Club e.V.",
+      "telefon": "0171 8342001",
+      "eingang": [
+        "A"
+      ],
       "zeitvon": "10:00",
-      "zeitbis": "18:00"
+      "zeitbis": "12:00"
     },
     {
       "id": "SF-0003",
-      "standnr": "B01",
-      "name": "Thomas Braun",
-      "telefon": "0162 4455667",
-      "eingang": "B",
-      "zeitvon": "07:00",
-      "zeitbis": "22:00"
+      "standnr": "3",
+      "name": "Sandy&Sophie",
+      "telefon": "0173 4936804",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
     },
     {
       "id": "SF-0004",
-      "standnr": "B02",
-      "name": "Anna Schneider",
-      "telefon": "",
-      "eingang": "B",
-      "zeitvon": "09:00",
-      "zeitbis": "19:00"
+      "standnr": "4",
+      "name": "Jedes Leben zaehlt - Tierschutz Saarbruecken",
+      "telefon": "0176 60008645",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
     },
     {
       "id": "SF-0005",
-      "standnr": "C01",
-      "name": "Klaus Weber",
-      "telefon": "0170 8877665",
-      "eingang": "C",
-      "zeitvon": "06:00",
-      "zeitbis": "16:00"
+      "standnr": "5",
+      "name": "Thonet",
+      "telefon": "0152 54099850",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
     },
     {
       "id": "SF-0006",
-      "standnr": "C02",
-      "name": "Lisa Hoffmann",
-      "telefon": "0179 3344556",
-      "eingang": "C",
-      "zeitvon": "08:00",
-      "zeitbis": "21:00"
+      "standnr": "6",
+      "name": "Finjani Coffee",
+      "telefon": "0157 33558855",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0007",
+      "standnr": "7",
+      "name": "Kunstdrucke",
+      "telefon": "0157 51519399",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0008",
+      "standnr": "8",
+      "name": "Landeshauptstadt Saarbruecken, Amt fuer Stadtgruen und Friedhoefe",
+      "telefon": "0162 255 8845",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0009",
+      "standnr": "9",
+      "name": "Peace Kebab",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0010",
+      "standnr": "10",
+      "name": "El H Magatte Bousso",
+      "telefon": "0174 9921107",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0011",
+      "standnr": "11",
+      "name": "Stefano De Col",
+      "telefon": "0176 96575121",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0012",
+      "standnr": "12",
+      "name": "Lumina Jewelry (Luisa Thomas & Mona Schwarz Gbr)",
+      "telefon": "0152 53211877",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0013",
+      "standnr": "13",
+      "name": "Langos Baumstriezel",
+      "telefon": "0157 5867283",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0014",
+      "standnr": "14",
+      "name": "Schaustellerbetrieb Haddzis",
+      "telefon": "0177 3208385",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0015",
+      "standnr": "15",
+      "name": "DD Gastro UG & Co. KG",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0016",
+      "standnr": "16",
+      "name": "Feinkost Schmitt",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0017",
+      "standnr": "17",
+      "name": "Koefte Sandwiches",
+      "telefon": "0174 2588021",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0018",
+      "standnr": "18",
+      "name": "Diskonto Schenke - Karl Fuhrmann Gaststaettenbetriebs GmbH",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0019",
+      "standnr": "19",
+      "name": "Weingut Peter Greiff",
+      "telefon": "0177 7818012",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0020",
+      "standnr": "20",
+      "name": "Buehne 1",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0021",
+      "standnr": "21",
+      "name": "Buehne 2",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0022",
+      "standnr": "22",
+      "name": "Merch",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0023",
+      "standnr": "23",
+      "name": "Esplanade Bierstand",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0024",
+      "standnr": "24",
+      "name": "Airbrush Tattoo",
+      "telefon": "0177 7474025",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0025",
+      "standnr": "25",
+      "name": "Baskaran",
+      "telefon": "0176 62151316",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0026",
+      "standnr": "26",
+      "name": "Porkeria UNO",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0027",
+      "standnr": "27",
+      "name": "Silberzauber",
+      "telefon": "0157 82384509",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0028",
+      "standnr": "28",
+      "name": "Nauwies Bistro",
+      "telefon": "0176 83177440",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0029",
+      "standnr": "29",
+      "name": "Nauwies Bistro",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0030",
+      "standnr": "30",
+      "name": "Virage Merch",
+      "telefon": "0172 8873672",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0031",
+      "standnr": "31",
+      "name": "Wilai Thai Imbis",
+      "telefon": "0170 3219640",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0032",
+      "standnr": "32",
+      "name": "Diageo",
+      "telefon": "0178 23261041",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0033",
+      "standnr": "33",
+      "name": "Mr. Pop",
+      "telefon": "0178 5098931",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0034",
+      "standnr": "34",
+      "name": "Siess Schniss Heisje",
+      "telefon": "0177 3310712",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0035",
+      "standnr": "35",
+      "name": "Virage Food",
+      "telefon": "0171 3437564",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0036",
+      "standnr": "36",
+      "name": "Rex Rotari, Cremer & Eid GbR",
+      "telefon": "0176 23261041",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0037",
+      "standnr": "37",
+      "name": "Solio-Cittadini",
+      "telefon": "0175 7210821",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0038",
+      "standnr": "37",
+      "name": "Pommes XXL",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0039",
+      "standnr": "38",
+      "name": "Saar-Lor-deLuxe UG",
+      "telefon": "0171 72 43 501",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0040",
+      "standnr": "38",
+      "name": "The 6 Kebap",
+      "telefon": "0152 02164986",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0041",
+      "standnr": "39",
+      "name": "KumpirKurt",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0042",
+      "standnr": "40",
+      "name": "Klitzeklein",
+      "telefon": "0176 32884058",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0043",
+      "standnr": "41",
+      "name": "Lothar Heckmann & Luca Tetzlaff GbR",
+      "telefon": "0178 8481652",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0044",
+      "standnr": "42",
+      "name": "Cafe Bali",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0045",
+      "standnr": "43",
+      "name": "Churros",
+      "telefon": "0175 4682676",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0046",
+      "standnr": "44",
+      "name": "Grillstand",
+      "telefon": "0177 4940062",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0047",
+      "standnr": "45",
+      "name": "Maddy's Trendy Icecream",
+      "telefon": "0151 54675099",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0048",
+      "standnr": "46",
+      "name": "Fabian Schmidt Clothing",
+      "telefon": "0157 83075470",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0049",
+      "standnr": "47",
+      "name": "Angelini",
+      "telefon": "0176 66559777",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0050",
+      "standnr": "47",
+      "name": "Rewine UG",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0051",
+      "standnr": "48",
+      "name": "Heart Betriebs GmbH",
+      "telefon": "0152 27700173",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0052",
+      "standnr": "49",
+      "name": "Heart Breakfast Club GmbH",
+      "telefon": "0152 27700173",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0053",
+      "standnr": "50",
+      "name": "Mono",
+      "telefon": "0170 4907474",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0054",
+      "standnr": "51",
+      "name": "Stube 8",
+      "telefon": "0176 34136170",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0055",
+      "standnr": "52",
+      "name": "Bingert + Bestuhlung",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0056",
+      "standnr": "53",
+      "name": "Bingert",
+      "telefon": "0170 9041545",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0057",
+      "standnr": "54",
+      "name": "Landeshauptstadt Saarbruecken",
+      "telefon": "0173 6432940",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0058",
+      "standnr": "55",
+      "name": "nicht auf dem Plan eingezeichnet",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0059",
+      "standnr": "56",
+      "name": "nicht auf dem Plan eingezeichnet",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0060",
+      "standnr": "57",
+      "name": "Malbar Bierstand",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0061",
+      "standnr": "58",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0062",
+      "standnr": "59",
+      "name": "A++ Eventmanagement",
+      "telefon": "0173 3257408",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0063",
+      "standnr": "60",
+      "name": "Keng Thairestaurant",
+      "telefon": "0176 84007068",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0064",
+      "standnr": "61",
+      "name": "Magnetstand",
+      "telefon": "0176 61474846",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0065",
+      "standnr": "62",
+      "name": "Khao Thai Sawadee",
+      "telefon": "0176 84007068",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0066",
+      "standnr": "63",
+      "name": "Magnetstand",
+      "telefon": "0176 61474846",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0067",
+      "standnr": "63",
+      "name": "Manfredos",
+      "telefon": "0162 4078203",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0068",
+      "standnr": "64",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0069",
+      "standnr": "65",
+      "name": "Deti's Curry",
+      "telefon": "0173 5751924",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0070",
+      "standnr": "66",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0071",
+      "standnr": "67",
+      "name": "Ayses Goezleme",
+      "telefon": "0177 7424848",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0072",
+      "standnr": "68",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0073",
+      "standnr": "69",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0074",
+      "standnr": "70",
+      "name": "Mayfair Coffee, Bakery & More",
+      "telefon": "0151 70300809",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0075",
+      "standnr": "71",
+      "name": "Brudinski GmbH",
+      "telefon": "0176 66854258",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0076",
+      "standnr": "72",
+      "name": "Fleur",
+      "telefon": "0170 9041545",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0077",
+      "standnr": "73",
+      "name": "Maja",
+      "telefon": "0173 6771695",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0078",
+      "standnr": "74",
+      "name": "AP's Street Food",
+      "telefon": "0157 75411913",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0079",
+      "standnr": "75",
+      "name": "Stadtschenke",
+      "telefon": "0176 47721619",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0080",
+      "standnr": "76",
+      "name": "Kurze Eck",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0081",
+      "standnr": "77",
+      "name": "teayumi Handels GmbH",
+      "telefon": "0176 34172041",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0082",
+      "standnr": "78",
+      "name": "Eck Bestuhlung",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0083",
+      "standnr": "79",
+      "name": "Schaustellerbetrieb Haddzis",
+      "telefon": "0177 3208385",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0084",
+      "standnr": "80",
+      "name": "Creamy",
+      "telefon": "0152 23971744",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0085",
+      "standnr": "81",
+      "name": "Plan B",
+      "telefon": "0151 59834302",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0086",
+      "standnr": "82",
+      "name": "Cafe Kostbar",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0087",
+      "standnr": "83",
+      "name": "Jatta Food International",
+      "telefon": "0176 84347720",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0088",
+      "standnr": "84",
+      "name": "Hong Kong",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0089",
+      "standnr": "85",
+      "name": "Burger1657",
+      "telefon": "0151 52464820",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0090",
+      "standnr": "85",
+      "name": "Mahlzeit Foodtruck",
+      "telefon": "0157 50745386",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0091",
+      "standnr": "86",
+      "name": "Jester Spezialitaeten",
+      "telefon": "0176 20827922",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0092",
+      "standnr": "87",
+      "name": "Bleistift",
+      "telefon": "0171 1732804",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0093",
+      "standnr": "88",
+      "name": "Michaela Baechele",
+      "telefon": "0171 1945364",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0094",
+      "standnr": "89",
+      "name": "El Rey aus Mexiko fuer die Welt",
+      "telefon": "0",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0095",
+      "standnr": "90",
+      "name": "Antiquitaetenhaendler",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0096",
+      "standnr": "91",
+      "name": "Restaurant Blockhaus",
+      "telefon": "0157 52198526",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0097",
+      "standnr": "92",
+      "name": "SnackStar Foodtruck",
+      "telefon": "0176 61199215",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0098",
+      "standnr": "93",
+      "name": "Cocktails mit Herz",
+      "telefon": "0152 04097385",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0099",
+      "standnr": "94",
+      "name": "",
+      "telefon": "",
+      "eingang": [
+        "A"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0100",
+      "standnr": "95",
+      "name": "Cafe im 4tel",
+      "telefon": "",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0101",
+      "standnr": "96",
+      "name": "SPD",
+      "telefon": "0176 32241559",
+      "eingang": [
+        "A",
+        "C"
+      ],
+      "zeitvon": "10:00",
+      "zeitbis": "12:00"
+    },
+    {
+      "id": "SF-0102",
+      "standnr": "97",
+      "name": "Esplanade",
+      "telefon": "",
+      "eingang": [
+        "B"
+      ],
+      "zeitvon": "00:00",
+      "zeitbis": "23:59"
+    },
+    {
+      "id": "SF-0103",
+      "standnr": "98",
+      "name": "Kuenstler",
+      "telefon": "",
+      "eingang": [
+        "B"
+      ],
+      "zeitvon": "00:00",
+      "zeitbis": "23:59"
     }
   ],
   "eingaenge": {
-    "A": { "name": "Hauptstraße", "von": "06:00", "bis": "22:00" },
-    "B": { "name": "Marktgasse",  "von": "07:00", "bis": "20:00" },
-    "C": { "name": "Kirchplatz",  "von": "08:00", "bis": "18:00" }
+    "A": {
+      "name": "Nauwieserstraße",
+      "von": "10:00",
+      "bis": "12:00"
+    },
+    "B": {
+      "name": "Seilerstraße",
+      "von": "00:00",
+      "bis": "23:59"
+    },
+    "C": {
+      "name": "Cecilienstraße",
+      "von": "10:00",
+      "bis": "12:00"
+    }
   }
 }
