@@ -7,165 +7,236 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zugang">
 <link rel="manifest" href="manifest.json">
-<title>Stadtfest – Scanner</title>
+<title>Stadtfest – Zugangskontrolle</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a1a; color: white; overflow: hidden; }
-  #app { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 24px; text-align: center; gap: 20px; }
-  #camera-view { position: relative; width: 100%; max-width: 360px; }
-  #video { width: 100%; border-radius: 16px; display: block; background: #000; aspect-ratio: 4/3; object-fit: cover; }
-  #canvas { display: none; }
-  .scan-frame { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; pointer-events: none; }
-  .scan-frame::before, .scan-frame::after, .scan-frame span::before, .scan-frame span::after { content: ''; position: absolute; width: 28px; height: 28px; border-color: white; border-style: solid; }
-  .scan-frame::before    { top: 0;    left: 0;  border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
-  .scan-frame::after     { top: 0;    right: 0; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
-  .scan-frame span::before { bottom: 0; left: 0;  border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
-  .scan-frame span::after  { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
-  .scan-line { position: absolute; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, transparent, #4ade80, transparent); animation: scanline 2s ease-in-out infinite; top: 10%; }
-  @keyframes scanline { 0% { top: 10%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 90%; opacity: 0; } }
-  h1 { font-size: 20px; font-weight: 600; }
-  .subtitle { font-size: 14px; color: #888; }
-  .btn { padding: 14px 28px; border-radius: 12px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; width: 100%; max-width: 360px; }
-  .btn-start { background: white; color: #1a1a1a; }
-  .btn-start:active { opacity: 0.8; }
-  .btn-stop { background: #c0392b; color: white; }
+  html, body { height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow: hidden; }
+
+  /* ── Screens ── */
+  .screen { display: none; height: 100vh; width: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .screen.active { display: flex; }
+
+  /* ── Start-Screen ── */
+  #screen-start { background: #1a1a1a; color: white; gap: 20px; }
+  #screen-start h1 { font-size: 22px; font-weight: 600; }
+  #screen-start .sub { font-size: 14px; color: #888; }
   .eingang-selector { width: 100%; max-width: 360px; }
   .eingang-selector label { font-size: 13px; color: #888; display: block; margin-bottom: 6px; text-align: left; }
-  .eingang-selector select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 16px; font-family: inherit; appearance: none; -webkit-appearance: none; }
-  #status-msg { font-size: 13px; color: #666; min-height: 20px; }
-  #offline-banner { position: fixed; top: 0; left: 0; right: 0; background: #f39c12; color: white; text-align: center; padding: 8px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
-  #flash { position: fixed; inset: 0; background: white; opacity: 0; pointer-events: none; transition: opacity 0.1s; z-index: 9999; }
+  .eingang-selector select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: white; font-size: 16px; font-family: inherit; -webkit-appearance: none; appearance: none; }
+  .btn { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; width: 100%; max-width: 360px; }
+  .btn-white { background: white; color: #1a1a1a; }
+  #start-msg { font-size: 13px; color: #666; min-height: 18px; }
+
+  /* ── Scanner-Screen ── */
+  #screen-scan { background: #000; color: white; padding: 0; justify-content: flex-start; position: relative; }
+  #video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #canvas { display: none; }
+
+  /* Scan-Overlay */
+  .scan-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+  .scan-frame { position: relative; width: 240px; height: 240px; }
+  .scan-frame::before, .scan-frame::after, .scan-frame span::before, .scan-frame span::after { content: ''; position: absolute; width: 32px; height: 32px; border-color: white; border-style: solid; }
+  .scan-frame::before    { top: 0;    left: 0;  border-width: 4px 0 0 4px; border-radius: 6px 0 0 0; }
+  .scan-frame::after     { top: 0;    right: 0; border-width: 4px 4px 0 0; border-radius: 0 6px 0 0; }
+  .scan-frame span::before { bottom: 0; left: 0;  border-width: 0 0 4px 4px; border-radius: 0 0 0 6px; }
+  .scan-frame span::after  { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-radius: 0 0 6px 0; }
+  .scan-line { position: absolute; left: 5%; right: 5%; height: 2px; background: linear-gradient(90deg, transparent, #4ade80, transparent); animation: scanline 2s ease-in-out infinite; }
+  @keyframes scanline { 0%{top:5%;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{top:95%;opacity:0} }
+  .scan-hint { margin-top: 20px; font-size: 14px; color: rgba(255,255,255,0.7); }
+
+  /* Top-Bar im Scanner */
+  .scan-topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent); pointer-events: all; z-index: 10; }
+  .scan-topbar .eingang-label { font-size: 14px; font-weight: 600; color: white; }
+  .scan-topbar button { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-family: inherit; cursor: pointer; pointer-events: all; }
+
+  /* ── Ergebnis-Overlay (über dem Kamerabild) ── */
+  #result-overlay {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px; text-align: center; z-index: 20;
+    transition: background 0.2s;
+  }
+  #result-overlay.show { display: flex; }
+  #result-overlay.success { background: rgba(26, 158, 110, 0.97); }
+  #result-overlay.denied  { background: rgba(192, 57,  43, 0.97); }
+  #result-overlay.error   { background: rgba(230, 126, 34, 0.97); }
+  .result-card { color: white; max-width: 380px; width: 100%; }
+  .r-icon   { font-size: 72px; line-height: 1; margin-bottom: 12px; }
+  .r-status { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .r-standnr{ font-size: 52px; font-weight: 800; margin: 12px 0 6px; letter-spacing: -2px; }
+  .r-name   { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .r-phone  { font-size: 16px; opacity: 0.85; margin-bottom: 4px; }
+  .r-meta   { margin-top: 16px; padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: 10px; font-size: 13px; line-height: 1.7; }
+  .r-reason { margin-top: 12px; padding: 12px 14px; background: rgba(0,0,0,0.25); border-radius: 10px; font-size: 14px; line-height: 1.5; }
+  .r-time   { font-size: 11px; opacity: 0.6; margin-top: 8px; }
+  .eingang-pill { display: inline-block; background: rgba(255,255,255,0.25); border-radius: 5px; padding: 1px 7px; margin: 1px; font-size: 12px; font-weight: 600; }
+  .next-btn { margin-top: 20px; padding: 14px; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 12px; color: white; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; max-width: 380px; font-family: inherit; }
+  .next-btn:active { opacity: 0.7; }
+
+  /* ── Offline Banner ── */
+  #offline-banner { position: fixed; top: 0; left: 0; right: 0; background: #f39c12; color: white; text-align: center; padding: 7px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
+
+  /* ── Flash ── */
+  #flash { position: fixed; inset: 0; background: white; opacity: 0; pointer-events: none; z-index: 9999; transition: opacity 0.08s; }
 </style>
 </head>
 <body>
+
 <div id="offline-banner">⚡ Offline-Modus – gecachte Daten</div>
 <div id="flash"></div>
 
-<div id="app">
+<!-- START -->
+<div class="screen active" id="screen-start">
   <div>
     <h1>🎪 Stadtfest</h1>
-    <div class="subtitle">Zugangskontrolle</div>
+    <div class="sub">Zugangskontrolle</div>
   </div>
-
   <div class="eingang-selector">
     <label>Aktueller Eingang</label>
-    <select id="eingang-select">
-      <option value="">Wird geladen…</option>
-    </select>
+    <select id="eingang-select"></select>
   </div>
-
-  <div id="camera-view" style="display:none">
-    <video id="video" autoplay playsinline muted></video>
-    <canvas id="canvas"></canvas>
-    <div class="scan-frame"><span></span>
-      <div class="scan-line"></div>
-    </div>
-  </div>
-
-  <button class="btn btn-start" id="scan-btn" onclick="startCamera()">📷 Kamera starten</button>
-  <div id="status-msg">Eingang auswählen und Kamera starten</div>
+  <button class="btn btn-white" onclick="startScanner()">📷 Scanner starten</button>
+  <div id="start-msg"></div>
 </div>
 
-<!-- jsQR inline (offline-fähig) -->
+<!-- SCANNER (Kamera + Ergebnis-Overlay) -->
+<div class="screen" id="screen-scan">
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="canvas"></canvas>
+
+  <div class="scan-topbar">
+    <div class="eingang-label" id="active-eingang-label">Eingang –</div>
+    <button onclick="stopScanner()">✕ Beenden</button>
+  </div>
+
+  <div class="scan-overlay">
+    <div class="scan-frame"><span></span><div class="scan-line"></div></div>
+    <div class="scan-hint" id="scan-hint">QR-Code in den Rahmen halten</div>
+  </div>
+
+  <!-- Ergebnis-Overlay – bleibt über dem Kamerabild -->
+  <div id="result-overlay">
+    <div class="result-card" id="result-card"></div>
+    <button class="next-btn" onclick="closeResult()">📷 Nächsten Code scannen</button>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
-// Fallback falls CDN offline: minimaler Stub damit die Seite nicht crasht
-if (typeof jsQR === 'undefined') {
-  window.jsQR = function() { return null; };
-  document.getElementById('status-msg').textContent = '⚠️ QR-Bibliothek nicht geladen – bitte einmal mit Internet öffnen';
-}
-
+// ── Service Worker ───────────────────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(console.error);
 }
 
+// ── Offline-Banner ───────────────────────────────────────────────────────────
 function updateOnline(){ document.getElementById('offline-banner').style.display = navigator.onLine ? 'none' : 'block'; }
 window.addEventListener('online', updateOnline);
 window.addEventListener('offline', updateOnline);
 updateOnline();
 
-async function loadEingaenge() {
+// ── State ────────────────────────────────────────────────────────────────────
+let db = null;         // geladene data.json
+let stream = null;     // Kamera-Stream
+let scanning = false;  // aktiv scannen?
+let lastScan = '';
+let lastScanTime = 0;
+
+// ── Daten laden ──────────────────────────────────────────────────────────────
+async function loadData() {
   try {
     let res;
-    try { res = await fetch('data.json?nocache=' + Date.now()); }
-    catch { res = await fetch('data.json'); }
-    const db = await res.json();
-    const sel = document.getElementById('eingang-select');
-    sel.innerHTML = '';
-    const saved = localStorage.getItem('sf_last_eingang');
-    Object.entries(db.eingaenge || {}).forEach(([key, e]) => {
-      const opt = document.createElement('option');
-      opt.value = key;
-      opt.textContent = `Eingang ${key}${e.name ? ' – ' + e.name : ''}`;
-      if (key === saved) opt.selected = true;
-      sel.appendChild(opt);
-    });
-    if (!sel.value && sel.options.length) sel.options[0].selected = true;
-    if (!sel.options.length) sel.innerHTML = '<option value="">Keine Eingänge gefunden</option>';
-  } catch(e) {
-    document.getElementById('status-msg').textContent = '⚠️ Daten nicht verfügbar – bitte einmal mit Internet öffnen.';
+    try   { res = await fetch('./data.json?nc=' + Date.now()); }
+    catch { res = await fetch('./data.json'); }
+    if (!res.ok) throw new Error();
+    db = await res.json();
+  } catch {
+    db = null;
+    document.getElementById('start-msg').textContent = '⚠️ Daten nicht verfügbar – bitte einmal mit Internet öffnen.';
   }
+  renderEingaenge();
+}
+
+function renderEingaenge() {
+  const sel = document.getElementById('eingang-select');
+  sel.innerHTML = '';
+  if (!db || !db.eingaenge || !Object.keys(db.eingaenge).length) {
+    sel.innerHTML = '<option value="">Keine Eingänge gefunden</option>';
+    return;
+  }
+  const saved = localStorage.getItem('sf_last_eingang');
+  Object.entries(db.eingaenge).forEach(([key, e]) => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = `Eingang ${key}${e.name ? ' – ' + e.name : ''}`;
+    if (key === saved) opt.selected = true;
+    sel.appendChild(opt);
+  });
 }
 
 document.getElementById('eingang-select').addEventListener('change', function(){
   localStorage.setItem('sf_last_eingang', this.value);
 });
 
-let stream = null;
-let scanning = false;
-let lastScan = '';
-let lastScanTime = 0;
-
-async function startCamera() {
+// ── Scanner starten ───────────────────────────────────────────────────────────
+async function startScanner() {
   const eingang = document.getElementById('eingang-select').value;
   if (!eingang) { alert('Bitte zuerst einen Eingang auswählen.'); return; }
   localStorage.setItem('sf_last_eingang', eingang);
 
-  document.getElementById('status-msg').textContent = 'Kamera wird gestartet…';
-  document.getElementById('scan-btn').textContent = '⏹ Kamera stoppen';
-  document.getElementById('scan-btn').className = 'btn btn-stop';
-  document.getElementById('scan-btn').onclick = stopCamera;
+  document.getElementById('active-eingang-label').textContent =
+    'Eingang ' + eingang + (db?.eingaenge?.[eingang]?.name ? ' – ' + db.eingaenge[eingang].name : '');
 
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
-    });
-    const video = document.getElementById('video');
-    video.srcObject = stream;
-    await video.play();
-    document.getElementById('camera-view').style.display = 'block';
-    scanning = true;
-    document.getElementById('status-msg').textContent = 'QR-Code in den Rahmen halten…';
-    requestAnimationFrame(tick);
-  } catch(e) {
-    document.getElementById('status-msg').textContent = '❌ Kamera-Zugriff verweigert. Bitte in den Einstellungen erlauben.';
-    document.getElementById('scan-btn').textContent = '📷 Kamera starten';
-    document.getElementById('scan-btn').className = 'btn btn-start';
-    document.getElementById('scan-btn').onclick = startCamera;
+  showScreen('screen-scan');
+
+  // Kamera nur einmal starten
+  if (!stream) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+      });
+      const video = document.getElementById('video');
+      video.srcObject = stream;
+      await video.play();
+    } catch(e) {
+      showScreen('screen-start');
+      document.getElementById('start-msg').textContent = '❌ Kamera-Zugriff verweigert. Bitte in den Einstellungen erlauben.';
+      return;
+    }
   }
+
+  scanning = true;
+  document.getElementById('scan-hint').textContent = 'QR-Code in den Rahmen halten';
+  requestAnimationFrame(tick);
 }
 
-function stopCamera() {
+function stopScanner() {
   scanning = false;
-  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-  document.getElementById('camera-view').style.display = 'none';
-  document.getElementById('scan-btn').textContent = '📷 Kamera starten';
-  document.getElementById('scan-btn').className = 'btn btn-start';
-  document.getElementById('scan-btn').onclick = startCamera;
-  document.getElementById('status-msg').textContent = 'Eingang auswählen und Kamera starten';
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  document.getElementById('video').srcObject = null;
+  closeResult();
+  showScreen('screen-start');
 }
 
+// ── Scan-Loop ─────────────────────────────────────────────────────────────────
 function tick() {
   if (!scanning) return;
   const video = document.getElementById('video');
   if (video.readyState !== video.HAVE_ENOUGH_DATA) { requestAnimationFrame(tick); return; }
+
   const canvas = document.getElementById('canvas');
-  canvas.width = video.videoWidth;
+  canvas.width  = video.videoWidth;
   canvas.height = video.videoHeight;
   const ctx = canvas.getContext('2d');
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const code = typeof jsQR !== 'undefined'
+    ? jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' })
+    : null;
+
   if (code) {
     const now = Date.now();
     if (code.data !== lastScan || now - lastScanTime > 3000) {
@@ -177,26 +248,123 @@ function tick() {
   requestAnimationFrame(tick);
 }
 
-function flash() {
-  const el = document.getElementById('flash');
-  el.style.opacity = '0.6';
-  setTimeout(() => el.style.opacity = '0', 120);
-}
-
+// ── QR-Code verarbeiten ───────────────────────────────────────────────────────
 function onScan(data) {
-  flash();
-  const eingang = document.getElementById('eingang-select').value;
+  // Flash-Effekt
+  const fl = document.getElementById('flash');
+  fl.style.opacity = '0.5';
+  setTimeout(() => fl.style.opacity = '0', 100);
+
+  // ID aus URL extrahieren
   let id = null;
   try { id = new URL(data).searchParams.get('id'); } catch {}
   if (!id) {
-    document.getElementById('status-msg').textContent = '⚠️ Kein gültiger Stadtfest-QR-Code';
+    document.getElementById('scan-hint').textContent = '⚠️ Kein gültiger Stadtfest-QR-Code';
+    setTimeout(() => { document.getElementById('scan-hint').textContent = 'QR-Code in den Rahmen halten'; }, 2000);
     return;
   }
-  scanning = false; // Scan pausieren während Weiterleitung
-  window.location.href = `scan.html?id=${encodeURIComponent(id)}&e=${encodeURIComponent(eingang)}`;
+
+  scanning = false; // Scan pausieren während Anzeige
+
+  const eingang = document.getElementById('eingang-select').value;
+  const result  = pruefeZugang(id, eingang);
+  showResult(result);
 }
 
-loadEingaenge();
+// ── Zugangsprüfung ────────────────────────────────────────────────────────────
+function pruefeZugang(id, scanEingang) {
+  if (!db) return { ok: false, type: 'error', title: 'Daten nicht geladen', detail: 'Bitte einmal mit Internet öffnen.' };
+
+  const person = (db.aussteller || []).find(a => a.id === id);
+  if (!person) return { ok: false, type: 'error', title: 'Unbekannter Code', detail: 'ID ' + id + ' nicht in der Datenbank.' };
+
+  const erlaubt = Array.isArray(person.eingang)
+    ? person.eingang
+    : String(person.eingang).split('|').map(s => s.trim()).filter(Boolean);
+
+  const now     = new Date();
+  const curTime = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  const timeStr = now.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
+  const dateStr = now.toLocaleDateString('de-DE');
+
+  if (scanEingang && !erlaubt.includes(scanEingang)) {
+    const erlaubtText = erlaubt.map(k => k + (db.eingaenge?.[k]?.name ? ' (' + db.eingaenge[k].name + ')' : '')).join(', ');
+    return { ok: false, type: 'denied', person, erlaubt, timeStr, dateStr,
+      reason: `Falscher Eingang! Erlaubt: ${erlaubtText} – nicht Eingang ${scanEingang}.` };
+  }
+  if (curTime < person.zeitvon || curTime > person.zeitbis) {
+    return { ok: false, type: 'denied', person, erlaubt, timeStr, dateStr,
+      reason: `Außerhalb des Zeitfensters. Erlaubt: ${person.zeitvon}–${person.zeitbis} Uhr (jetzt ${curTime} Uhr).` };
+  }
+  if (scanEingang && db.eingaenge?.[scanEingang]) {
+    const eConf = db.eingaenge[scanEingang];
+    if (eConf.von && eConf.bis && (curTime < eConf.von || curTime > eConf.bis)) {
+      return { ok: false, type: 'denied', person, erlaubt, timeStr, dateStr,
+        reason: `Eingang ${scanEingang} ist nur ${eConf.von}–${eConf.bis} Uhr geöffnet (jetzt ${curTime} Uhr).` };
+    }
+  }
+  return { ok: true, type: 'success', person, erlaubt, timeStr, dateStr };
+}
+
+// ── Ergebnis anzeigen ─────────────────────────────────────────────────────────
+function pillsHtml(keys) {
+  return (keys || []).map(k =>
+    `<span class="eingang-pill">${k}${db?.eingaenge?.[k]?.name ? ' · ' + db.eingaenge[k].name : ''}</span>`
+  ).join(' ');
+}
+
+function showResult(r) {
+  const overlay = document.getElementById('result-overlay');
+  const card    = document.getElementById('result-card');
+  overlay.className = 'show ' + r.type;
+
+  if (r.type === 'error') {
+    card.innerHTML = `
+      <div class="r-icon">⚠️</div>
+      <div class="r-status">${r.title}</div>
+      <div class="r-reason">${r.detail}</div>`;
+  } else if (r.ok) {
+    card.innerHTML = `
+      <div class="r-icon">✅</div>
+      <div class="r-status">Zugang gewährt</div>
+      <div class="r-standnr">Stand ${r.person.standnr}</div>
+      <div class="r-name">${r.person.name}</div>
+      ${r.person.telefon ? `<div class="r-phone">📞 ${r.person.telefon}</div>` : ''}
+      <div class="r-meta">Erlaubte Eingänge:<br>${pillsHtml(r.erlaubt)}<br>Zeitfenster: ${r.person.zeitvon}–${r.person.zeitbis} Uhr</div>
+      <div class="r-time">${r.dateStr} · ${r.timeStr} Uhr</div>`;
+  } else {
+    card.innerHTML = `
+      <div class="r-icon">🚫</div>
+      <div class="r-status">Zugang verweigert</div>
+      <div class="r-standnr">Stand ${r.person.standnr}</div>
+      <div class="r-name">${r.person.name}</div>
+      ${r.person.telefon ? `<div class="r-phone">📞 ${r.person.telefon}</div>` : ''}
+      <div class="r-reason">${r.reason}</div>
+      <div class="r-meta">Erlaubte Eingänge:<br>${pillsHtml(r.erlaubt)}</div>
+      <div class="r-time">${r.dateStr} · ${r.timeStr} Uhr</div>`;
+  }
+  overlay.style.display = 'flex';
+}
+
+function closeResult() {
+  const overlay = document.getElementById('result-overlay');
+  overlay.style.display = 'none';
+  overlay.className = '';
+  document.getElementById('result-card').innerHTML = '';
+  document.getElementById('scan-hint').textContent = 'QR-Code in den Rahmen halten';
+  lastScan = '';       // Reset damit derselbe Code nochmal gescannt werden kann
+  scanning = true;     // Scan wieder aufnehmen
+  requestAnimationFrame(tick);
+}
+
+// ── Screens ──────────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ── Start ────────────────────────────────────────────────────────────────────
+loadData();
 </script>
 </body>
 </html>
